@@ -1,0 +1,79 @@
+<Window x:Class="OmenFLUX.Dialogs.CyberDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        SizeToContent="Height"
+        Width="400"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <Border Background="#F2101420"
+            BorderBrush="#6600E5FF"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="18,16">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="24" ShadowDepth="6" Opacity="0.8"/>
+        </Border.Effect>
+        <StackPanel>
+            <TextBlock x:Name="TxtTitle"
+                       Text="OMENFLUX"
+                       FontFamily="Segoe UI"
+                       FontSize="13"
+                       FontWeight="ExtraBold"
+                       Foreground="#00E5FF"
+                       Margin="0,0,0,8"/>
+
+            <TextBlock x:Name="TxtMessage"
+                       Text="Enter a name for this custom profile:"
+                       FontFamily="Segoe UI"
+                       FontSize="12"
+                       Foreground="#DDE4F0"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,12"/>
+
+            <TextBox x:Name="TxtInput"
+                     Visibility="Collapsed"
+                     Background="#161C2C"
+                     Foreground="#FFFFFF"
+                     CaretBrush="#00E5FF"
+                     BorderBrush="#4000E5FF"
+                     BorderThickness="1"
+                     Padding="10,7"
+                     FontFamily="Consolas"
+                     FontSize="12.5"
+                     FontWeight="SemiBold"
+                     Margin="0,0,0,16"
+                     KeyDown="TxtInput_KeyDown"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BtnCancel"
+                        Content="CANCEL"
+                        Click="BtnCancel_Click"
+                        Padding="14,7"
+                        Margin="0,0,8,0"
+                        Cursor="Hand"
+                        Foreground="#8E96AB"
+                        Background="#181E30"
+                        BorderBrush="#22FFFFFF"
+                        BorderThickness="1"
+                        FontSize="11"
+                        FontWeight="Bold"/>
+
+                <Button x:Name="BtnConfirm"
+                        Content="CONFIRM"
+                        Click="BtnConfirm_Click"
+                        Padding="16,7"
+                        Cursor="Hand"
+                        Foreground="#08090E"
+                        Background="#00E5FF"
+                        BorderBrush="#00E5FF"
+                        BorderThickness="1"
+                        FontSize="11"
+                        FontWeight="ExtraBold"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

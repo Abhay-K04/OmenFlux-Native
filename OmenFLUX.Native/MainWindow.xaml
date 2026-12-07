@@ -1,0 +1,670 @@
+<Window x:Class="OmenFLUX.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:OmenFLUX.Controls"
+        Title="OmenFLUX — OMEN 16 RGB Studio"
+        Icon="pack://application:,,,/Assets/omenglow.png"
+        Width="1360"
+        Height="800"
+        MinWidth="1020"
+        MinHeight="680"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        Background="#08090E"
+        Foreground="#FFFFFF"
+        FontFamily="Segoe UI"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        PreviewKeyUp="Window_PreviewKeyUp">
+
+    <Grid Background="#08090E">
+        <!-- Subtle Cyber-Stealth Radial Ambient Backdrops (matches style.css body gradients) -->
+        <Rectangle IsHitTestVisible="False">
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.5,0.1" GradientOrigin="0.5,0.1" RadiusX="0.6" RadiusY="0.6">
+                    <GradientStop Color="#1200E5FF" Offset="0"/>
+                    <GradientStop Color="#0000E5FF" Offset="1"/>
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle IsHitTestVisible="False">
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.1,0.9" GradientOrigin="0.1,0.9" RadiusX="0.5" RadiusY="0.5">
+                    <GradientStop Color="#0CFF0055" Offset="0"/>
+                    <GradientStop Color="#00FF0055" Offset="1"/>
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle IsHitTestVisible="False">
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.9,0.9" GradientOrigin="0.9,0.9" RadiusX="0.5" RadiusY="0.5">
+                    <GradientStop Color="#0C9D00FF" Offset="0"/>
+                    <GradientStop Color="#009D00FF" Offset="1"/>
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- App Container (Zero-Scroll Balanced Fit) -->
+        <Grid Margin="12,8,12,8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="8"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- ============================================================ -->
+            <!-- 1. STUDIO HEADER & ALWAYS-VISIBLE DUAL HANDOVER COCKPIT       -->
+            <!-- ============================================================ -->
+            <Border Grid.Row="0" Style="{StaticResource StudioPanelStyle}" Padding="14,7">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.4"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Brand Section -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="pack://application:,,,/Assets/omenglow.png"
+                               Width="34" Height="34"
+                               RenderOptions.BitmapScalingMode="HighQuality"
+                               Margin="0,0,12,0">
+                            <Image.Effect>
+                                <DropShadowEffect Color="#00E5FF" BlurRadius="10" ShadowDepth="0" Opacity="0.6"/>
+                            </Image.Effect>
+                        </Image>
+
+                        <StackPanel VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Omen"
+                                           FontSize="20"
+                                           FontWeight="ExtraBold"
+                                           Foreground="#FFFFFF"
+                                           VerticalAlignment="Center">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect Color="#FFFFFF" BlurRadius="8" ShadowDepth="0" Opacity="0.35"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                                <TextBlock Text="FLUX"
+                                           FontSize="20"
+                                           FontWeight="Black"
+                                           VerticalAlignment="Center"
+                                           Margin="1,0,0,0">
+                                    <TextBlock.Foreground>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#00E5FF" Offset="0.0"/>
+                                            <GradientStop Color="#B026FF" Offset="0.6"/>
+                                            <GradientStop Color="#FF0055" Offset="1.0"/>
+                                        </LinearGradientBrush>
+                                    </TextBlock.Foreground>
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect Color="#00E5FF" BlurRadius="10" ShadowDepth="0" Opacity="0.55"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                                <Border Background="#1F00E5FF"
+                                        BorderBrush="#7300E5FF"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        Padding="7,2"
+                                        Margin="8,0,0,0"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="RGB STUDIO"
+                                               FontFamily="Consolas"
+                                               FontSize="9"
+                                               FontWeight="Bold"
+                                               Foreground="#00E5FF"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="OMEN 16 Keyboard RGB Controller (OLS Coexistence Edition)"
+                                       FontSize="10.5"
+                                       Foreground="#8E96AB"
+                                       Margin="0,1,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Always-Visible Dual Handover Cockpit -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- OLS Telemetry Pill -->
+                        <Border Background="#D9121622"
+                                BorderBrush="#16FFFFFF"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12,6"
+                                MinWidth="172"
+                                Margin="0,0,12,0"
+                                VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse x:Name="TelemetryDot"
+                                         Width="8" Height="8"
+                                         Fill="#FFB300"
+                                         Margin="0,0,8,0">
+                                    <Ellipse.Effect>
+                                        <DropShadowEffect x:Name="TelemetryDotGlow" Color="#FFB300" BlurRadius="8" ShadowDepth="0" Opacity="0.9"/>
+                                    </Ellipse.Effect>
+                                </Ellipse>
+                                <TextBlock x:Name="BadgeOlsStatus"
+                                           Text="OLS Suspended"
+                                           FontFamily="Consolas"
+                                           FontSize="11"
+                                           FontWeight="Bold"
+                                           Foreground="#CCD4E5"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Control Owner Dual Toggle -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                            <TextBlock Text="CONTROL OWNER:"
+                                       FontFamily="Consolas"
+                                       FontSize="9.5"
+                                       FontWeight="Bold"
+                                       Foreground="#8E96AB"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,8,0"/>
+
+                            <Border Background="#E60A0D16"
+                                    BorderBrush="#20FFFFFF"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="3">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="BtnTakeControl"
+                                            Style="{StaticResource CyberFlatButtonStyle}"
+                                            Click="BtnTakeControl_Click"
+                                            Padding="12,5"
+                                            Margin="0,0,4,0"
+                                            ToolTip="Switch control to OmenFLUX">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse x:Name="DotTakeControl" Width="7" Height="7" Fill="#00E5FF" Margin="0,0,6,0"/>
+                                            <TextBlock x:Name="TxtTakeControl" Text="⚡ OMENFLUX" FontSize="11" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                            <Border x:Name="BadgeTakeActive" Background="#3300E5FF" BorderBrush="#8000E5FF" BorderThickness="1" CornerRadius="4" Padding="4,1" Margin="6,0,0,0">
+                                                <TextBlock Text="(ACTIVE)" FontFamily="Consolas" FontSize="8.5" FontWeight="Bold" Foreground="#00E5FF"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button x:Name="BtnReleaseOls"
+                                            Style="{StaticResource CyberFlatButtonStyle}"
+                                            Click="BtnReleaseOls_Click"
+                                            Padding="12,5"
+                                            ToolTip="Handover control back to OMEN Light Studio">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse x:Name="DotReleaseOls" Width="7" Height="7" Fill="#565D70" Margin="0,0,6,0"/>
+                                            <TextBlock x:Name="TxtReleaseOls" Text="🔄 LIGHT STUDIO" FontSize="11" FontWeight="Bold" Foreground="#7D879E"/>
+                                            <Border x:Name="BadgeReleaseActive" Visibility="Collapsed" Background="#3300B0FF" BorderBrush="#8000B0FF" BorderThickness="1" CornerRadius="4" Padding="4,1" Margin="6,0,0,0">
+                                                <TextBlock Text="(ACTIVE)" FontFamily="Consolas" FontSize="8.5" FontWeight="Bold" Foreground="#00B0FF"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Window Action Buttons -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="BtnToggleAutostart"
+                                    Style="{StaticResource CyberFlatButtonStyle}"
+                                    Click="BtnToggleAutostart_Click"
+                                    Background="#D9161C2C"
+                                    BorderBrush="#20FFFFFF"
+                                    BorderThickness="1"
+                                    Padding="11,6"
+                                    Margin="0,0,7,0"
+                                    ToolTip="Toggle automatic startup with Windows">
+                                <TextBlock x:Name="LabelAutostart" Text="💤 STARTUP: OFF" FontSize="10.5" FontWeight="Bold" Foreground="#8E96AB"/>
+                            </Button>
+
+                            <Button x:Name="BtnRunBackground"
+                                    Style="{StaticResource CyberFlatButtonStyle}"
+                                    Click="BtnRunBackground_Click"
+                                    Background="#D9161C2C"
+                                    BorderBrush="#1AFFFFFF"
+                                    BorderThickness="1"
+                                    Padding="11,6"
+                                    Margin="0,0,7,0"
+                                    ToolTip="Hide window to system tray (keeps lighting effects running in background)">
+                                <TextBlock Text="🗕 BACKGROUND" FontSize="10.5" FontWeight="Bold" Foreground="#8E96AB"/>
+                            </Button>
+
+                            <Button x:Name="BtnExitApp"
+                                    Style="{StaticResource CyberFlatButtonStyle}"
+                                    Click="BtnExitApp_Click"
+                                    Background="#D9161C2C"
+                                    BorderBrush="#40FF0055"
+                                    BorderThickness="1"
+                                    Padding="11,6"
+                                    ToolTip="Completely quit OmenFLUX and hand back to OLS">
+                                <TextBlock Text="✖ EXIT" FontSize="10.5" FontWeight="Bold" Foreground="#D47490"/>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ============================================================ -->
+            <!-- 2. MAIN STUDIO WORKSPACE: 2-COLUMN BALANCED DASHBOARD         -->
+            <!-- ============================================================ -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.28*" MinWidth="680"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ==================== LEFT COLUMN ==================== -->
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="6"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Zone Selector Bar & Live Swatches -->
+                    <Border Grid.Row="0"
+                            Background="#BF101420"
+                            BorderBrush="#16FFFFFF"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="10,5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Zone Pills -->
+                            <WrapPanel x:Name="ZonePillsPanel" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="PillZoneAll" Tag="all" Style="{StaticResource CyberFlatButtonStyle}" Click="ZonePill_Click" Padding="9,4" Margin="0,0,5,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="❖" FontSize="11" Foreground="#00E5FF" Margin="0,0,5,0"/>
+                                        <TextBlock Text="All 4 Zones" FontSize="10.5" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="PillZone0" Tag="0" Style="{StaticResource CyberFlatButtonStyle}" Click="ZonePill_Click" Padding="9,4" Margin="0,0,5,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border x:Name="PillTag0" Background="#2600E5FF" BorderBrush="#4D00E5FF" BorderThickness="1" CornerRadius="4" Padding="5,1" Margin="0,0,5,0">
+                                            <TextBlock x:Name="PillTagTxt0" Text="Z1" FontFamily="Consolas" FontSize="9" FontWeight="ExtraBold" Foreground="#00E5FF"/>
+                                        </Border>
+                                        <TextBlock Text="Zone 1 (WASD)" FontSize="10.5" FontWeight="SemiBold" Foreground="#8E96AB"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="PillZone1" Tag="1" Style="{StaticResource CyberFlatButtonStyle}" Click="ZonePill_Click" Padding="9,4" Margin="0,0,5,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border x:Name="PillTag1" Background="#2600E5FF" BorderBrush="#4D00E5FF" BorderThickness="1" CornerRadius="4" Padding="5,1" Margin="0,0,5,0">
+                                            <TextBlock x:Name="PillTagTxt1" Text="Z2" FontFamily="Consolas" FontSize="9" FontWeight="ExtraBold" Foreground="#00E5FF"/>
+                                        </Border>
+                                        <TextBlock Text="Zone 2 (Left)" FontSize="10.5" FontWeight="SemiBold" Foreground="#8E96AB"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="PillZone2" Tag="2" Style="{StaticResource CyberFlatButtonStyle}" Click="ZonePill_Click" Padding="9,4" Margin="0,0,5,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border x:Name="PillTag2" Background="#2600E5FF" BorderBrush="#4D00E5FF" BorderThickness="1" CornerRadius="4" Padding="5,1" Margin="0,0,5,0">
+                                            <TextBlock x:Name="PillTagTxt2" Text="Z3" FontFamily="Consolas" FontSize="9" FontWeight="ExtraBold" Foreground="#00E5FF"/>
+                                        </Border>
+                                        <TextBlock Text="Zone 3 (Middle)" FontSize="10.5" FontWeight="SemiBold" Foreground="#8E96AB"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="PillZone3" Tag="3" Style="{StaticResource CyberFlatButtonStyle}" Click="ZonePill_Click" Padding="9,4">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border x:Name="PillTag3" Background="#2600E5FF" BorderBrush="#4D00E5FF" BorderThickness="1" CornerRadius="4" Padding="5,1" Margin="0,0,5,0">
+                                            <TextBlock x:Name="PillTagTxt3" Text="Z4" FontFamily="Consolas" FontSize="9" FontWeight="ExtraBold" Foreground="#00E5FF"/>
+                                        </Border>
+                                        <TextBlock Text="Zone 4 (Right / Nav)" FontSize="10.5" FontWeight="SemiBold" Foreground="#8E96AB"/>
+                                    </StackPanel>
+                                </Button>
+                            </WrapPanel>
+
+                            <!-- Live Zones Swatches Preview -->
+                            <Border Grid.Column="1"
+                                    Background="#B30A0D14"
+                                    BorderBrush="#16FFFFFF"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="10,4"
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse Width="6" Height="6" Fill="#00E5FF" Margin="0,0,6,0">
+                                        <Ellipse.Effect>
+                                            <DropShadowEffect Color="#00E5FF" BlurRadius="6" ShadowDepth="0"/>
+                                        </Ellipse.Effect>
+                                    </Ellipse>
+                                    <TextBlock Text="LIVE ZONES"
+                                               FontFamily="Consolas"
+                                               FontSize="9.5"
+                                               FontWeight="Bold"
+                                               Foreground="#8E96AB"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,10,0"/>
+
+                                    <Border x:Name="SwatchZone0" Tag="0" Width="20" Height="20" CornerRadius="10" BorderThickness="2" BorderBrush="#FFFFFF" Cursor="Hand" Margin="0,0,7,0" MouseLeftButtonDown="ZoneSwatch_Click" ToolTip="Zone 1 (WASD)">
+                                        <TextBlock Text="1" FontFamily="Consolas" FontSize="8.5" FontWeight="Black" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border x:Name="SwatchZone1" Tag="1" Width="20" Height="20" CornerRadius="10" BorderThickness="2" BorderBrush="#FFFFFF" Cursor="Hand" Margin="0,0,7,0" MouseLeftButtonDown="ZoneSwatch_Click" ToolTip="Zone 2 (Left)">
+                                        <TextBlock Text="2" FontFamily="Consolas" FontSize="8.5" FontWeight="Black" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border x:Name="SwatchZone2" Tag="2" Width="20" Height="20" CornerRadius="10" BorderThickness="2" BorderBrush="#FFFFFF" Cursor="Hand" Margin="0,0,7,0" MouseLeftButtonDown="ZoneSwatch_Click" ToolTip="Zone 3 (Middle)">
+                                        <TextBlock Text="3" FontFamily="Consolas" FontSize="8.5" FontWeight="Black" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border x:Name="SwatchZone3" Tag="3" Width="20" Height="20" CornerRadius="10" BorderThickness="2" BorderBrush="#FFFFFF" Cursor="Hand" MouseLeftButtonDown="ZoneSwatch_Click" ToolTip="Zone 4 (Right / Nav)">
+                                        <TextBlock Text="4" FontFamily="Consolas" FontSize="8.5" FontWeight="Black" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Photorealistic Interactive HP OMEN 16 Keyboard -->
+                    <controls:OmenKeyboardControl x:Name="KeyboardWidget" Grid.Row="2"/>
+
+                    <!-- Lighting Effects & Dynamics Panel -->
+                    <Border Grid.Row="4" Style="{StaticResource StudioPanelStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Panel Header -->
+                            <Grid Grid.Row="0" Margin="0,0,0,6">
+                                <TextBlock Text="⚡ LIGHTING EFFECTS &amp; DYNAMICS"
+                                           FontSize="11"
+                                           FontWeight="ExtraBold"
+                                           Foreground="#FFFFFF"
+                                           VerticalAlignment="Center"/>
+
+                                <Border x:Name="ExclusiveEffectIndicator"
+                                        Visibility="Collapsed"
+                                        HorizontalAlignment="Right"
+                                        CornerRadius="4"
+                                        BorderBrush="#99FFD700"
+                                        BorderThickness="1"
+                                        Padding="7,2">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#33FFD700" Offset="0"/>
+                                            <GradientStop Color="#33FF1E46" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#FFD700" BlurRadius="8" ShadowDepth="0" Opacity="0.45"/>
+                                    </Border.Effect>
+                                    <TextBlock Text="EXCLUSIVE: APEX OVERDRIVE"
+                                               FontSize="8.5"
+                                               FontWeight="ExtraBold"
+                                               Foreground="#FFD700"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- 14 Procedural Effects Deck (7 Columns x 2 Rows) -->
+                            <UniformGrid x:Name="EffectsDeck"
+                                         Grid.Row="1"
+                                         Columns="7"
+                                         Rows="2"
+                                         Margin="0,0,0,6"/>
+
+                            <!-- Speed & Brightness Sliders Row -->
+                            <Border Grid.Row="2"
+                                    Background="#800A0D16"
+                                    BorderBrush="#16FFFFFF"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="10,5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <Grid Margin="0,0,0,2">
+                                            <TextBlock Text="EFFECT SPEED" FontSize="9" FontWeight="Bold" Foreground="#8E96AB"/>
+                                            <TextBlock x:Name="ValSpeed" Text="1.0x" FontFamily="Consolas" FontSize="9.5" FontWeight="Bold" Foreground="#00E5FF" HorizontalAlignment="Right"/>
+                                        </Grid>
+                                        <Slider x:Name="SliderSpeed"
+                                                Style="{StaticResource CyberSliderStyle}"
+                                                Minimum="0.2" Maximum="3.0" Value="1.0"
+                                                SmallChange="0.1" LargeChange="0.2"
+                                                IsSnapToTickEnabled="True" TickFrequency="0.1"
+                                                ValueChanged="SliderSpeed_ValueChanged"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2">
+                                        <Grid Margin="0,0,0,2">
+                                            <TextBlock Text="KEYBOARD BRIGHTNESS" FontSize="9" FontWeight="Bold" Foreground="#8E96AB"/>
+                                            <TextBlock x:Name="ValBrightness" Text="100%" FontFamily="Consolas" FontSize="9.5" FontWeight="Bold" Foreground="#00E5FF" HorizontalAlignment="Right"/>
+                                        </Grid>
+                                        <Slider x:Name="SliderBrightness"
+                                                Style="{StaticResource CyberSliderStyle}"
+                                                Minimum="0.0" Maximum="1.0" Value="1.0"
+                                                SmallChange="0.01" LargeChange="0.1"
+                                                ValueChanged="SliderBrightness_ValueChanged"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- ==================== RIGHT COLUMN ==================== -->
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Chroma Studio Panel (Top Right) -->
+                    <Border Grid.Row="0" Style="{StaticResource StudioPanelStyle}">
+                        <StackPanel>
+                            <!-- Panel Title -->
+                            <Grid Margin="0,0,0,6">
+                                <TextBlock Text="🎨 CHROMA STUDIO"
+                                           FontSize="11"
+                                           FontWeight="ExtraBold"
+                                           Foreground="#FFFFFF"
+                                           VerticalAlignment="Center"/>
+                                <Border HorizontalAlignment="Right"
+                                        Background="#1F00E5FF"
+                                        BorderBrush="#4D00E5FF"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        Padding="6,2">
+                                    <TextBlock Text="HSV ENGINE"
+                                               FontFamily="Consolas"
+                                               FontSize="8.5"
+                                               FontWeight="Bold"
+                                               Foreground="#00E5FF"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- Circular HSV Color Wheel -->
+                            <controls:ColorWheelControl x:Name="ColorWheel" Margin="0,2,0,6"/>
+
+                            <!-- Brightness / Value Slider -->
+                            <Border Background="#990A0D16"
+                                    BorderBrush="#16FFFFFF"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="8,4"
+                                    Margin="0,0,0,6">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,2">
+                                        <TextBlock Text="BRIGHTNESS / VALUE" FontFamily="Consolas" FontSize="8.5" FontWeight="Bold" Foreground="#8E96AB"/>
+                                        <TextBlock x:Name="LabelWheelValue" Text="100%" FontFamily="Consolas" FontSize="9" FontWeight="Bold" Foreground="#00E5FF" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                    <Slider x:Name="SliderWheelValue"
+                                            Style="{StaticResource ValueGradientSliderStyle}"
+                                            Minimum="0.0" Maximum="1.0" Value="1.0"
+                                            ValueChanged="SliderWheelValue_ValueChanged"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Hex Input & RGB Readout Row -->
+                            <Border Background="#990A0D16"
+                                    BorderBrush="#16FFFFFF"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="8,4"
+                                    Margin="0,0,0,6">
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border x:Name="HexSwatchPreview"
+                                                Width="14" Height="14"
+                                                CornerRadius="3"
+                                                Background="#00E5FF"
+                                                BorderBrush="#66FFFFFF"
+                                                BorderThickness="1"
+                                                Margin="0,0,6,0"/>
+                                        <TextBox x:Name="InputHex"
+                                                 Text="#00E5FF"
+                                                 MaxLength="7"
+                                                 Width="74"
+                                                 Background="#E6101420"
+                                                 Foreground="#FFFFFF"
+                                                 CaretBrush="#00E5FF"
+                                                 BorderBrush="#1AFFFFFF"
+                                                 BorderThickness="1"
+                                                 FontFamily="Consolas"
+                                                 FontSize="10.5"
+                                                 FontWeight="Bold"
+                                                 TextAlignment="Center"
+                                                 Padding="4,2"
+                                                 TextChanged="InputHex_TextChanged"
+                                                 KeyDown="InputHex_KeyDown"
+                                                 LostFocus="InputHex_LostFocus"/>
+                                    </StackPanel>
+
+                                    <TextBlock x:Name="ValRgb"
+                                               Text="RGB(0, 229, 255)"
+                                               FontFamily="Consolas"
+                                               FontSize="10"
+                                               FontWeight="SemiBold"
+                                               Foreground="#8E96AB"
+                                               HorizontalAlignment="Right"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+
+                            <!-- Curated Harmonic Palettes (3 x 2 Grid) -->
+                            <TextBlock Text="HARMONIC PALETTES"
+                                       FontFamily="Consolas"
+                                       FontSize="8.5"
+                                       FontWeight="Bold"
+                                       Foreground="#8E96AB"
+                                       Margin="0,0,0,4"/>
+
+                            <UniformGrid x:Name="HarmonicPalettesGrid"
+                                         Columns="3"
+                                         Rows="2"
+                                         Margin="0,0,0,6"/>
+
+                            <!-- Randomizer Dual Buttons -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="6"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Button x:Name="BtnRandomizePalette"
+                                        Grid.Column="0"
+                                        Style="{StaticResource CyberFlatButtonStyle}"
+                                        Click="BtnRandomizePalette_Click"
+                                        BorderBrush="#6600E5FF"
+                                        BorderThickness="1"
+                                        Padding="8,6"
+                                        ToolTip="Randomize harmonious colors across all 4 zones">
+                                    <Button.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#2E00E5FF" Offset="0"/>
+                                            <GradientStop Color="#389D00FF" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Button.Background>
+                                    <TextBlock Text="🎲 RANDOM COLORS" FontSize="9.5" FontWeight="ExtraBold" Foreground="#FFFFFF"/>
+                                </Button>
+
+                                <Button x:Name="BtnRandomizeFull"
+                                        Grid.Column="2"
+                                        Style="{StaticResource CyberFlatButtonStyle}"
+                                        Click="BtnRandomizeFull_Click"
+                                        BorderBrush="#66FF006E"
+                                        BorderThickness="1"
+                                        Padding="8,6"
+                                        ToolTip="Randomize both harmonious colors and animation effect with dynamic speed">
+                                    <Button.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#38FF006E" Offset="0"/>
+                                            <GradientStop Color="#38FFB300" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Button.Background>
+                                    <TextBlock Text="⚡ RANDOM EFFECT + COLORS" FontSize="9.5" FontWeight="ExtraBold" Foreground="#FFFFFF"/>
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Saved Profiles & Presets Panel (Bottom Right) -->
+                    <Border Grid.Row="2" Style="{StaticResource StudioPanelStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Profiles Header -->
+                            <Grid Grid.Row="0" Margin="0,0,0,6">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="💾 SAVED PROFILES"
+                                               FontSize="11"
+                                               FontWeight="ExtraBold"
+                                               Foreground="#FFFFFF"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="ProfilesCountBadge"
+                                               Text="(20)"
+                                               FontFamily="Consolas"
+                                               FontSize="10"
+                                               FontWeight="Bold"
+                                               Foreground="#00E5FF"
+                                               Margin="6,0,0,0"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+
+                                <Button x:Name="BtnSaveProfile"
+                                        HorizontalAlignment="Right"
+                                        Style="{StaticResource CyberFlatButtonStyle}"
+                                        Click="BtnSaveProfile_Click"
+                                        Background="#1F00E5FF"
+                                        BorderBrush="#00E5FF"
+                                        BorderThickness="1"
+                                        Padding="9,3">
+                                    <TextBlock Text="+ SAVE NEW" FontSize="9.5" FontWeight="ExtraBold" Foreground="#00E5FF"/>
+                                </Button>
+                            </Grid>
+
+                            <!-- Scrollable Profiles Card Vault -->
+                            <ScrollViewer Grid.Row="1"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          Padding="0,0,4,0">
+                                <UniformGrid x:Name="ProfilesVault"
+                                             Columns="3"
+                                             VerticalAlignment="Top"/>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
