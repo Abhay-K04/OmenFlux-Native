@@ -7,6 +7,7 @@ __pycache__/
 build/
 dist/
 *.manifest
+!OmenFLUX.Native/app.manifest
 *.spec.bak
 
 # Windows shortcuts / OS files
